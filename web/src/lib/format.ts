@@ -1,5 +1,5 @@
-export const HOME = "#338ced";
-export const AWAY = "#e76624";
+export const HOME = "#24427a";
+export const AWAY = "#c8352e";
 
 export const pct = (v: number | null | undefined, digits = 0) => (v == null ? "n/a" : `${(v * 100).toFixed(digits)}%`);
 export const signedPct = (v: number | null | undefined, digits = 1) => {

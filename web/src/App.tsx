@@ -1,7 +1,4 @@
 import { useEffect, useState } from "react";
-import { Ticker } from "./components/Broadcast";
-import { useData } from "./lib/data";
-import type { Season as SeasonData } from "./lib/types";
 import { GameCenter } from "./pages/GameCenter";
 import { Highlights } from "./pages/Highlights";
 import { Leaderboards } from "./pages/Leaderboards";
@@ -28,7 +25,6 @@ const fromHash = (): TabId => {
 
 export function App() {
   const [tab, setTab] = useState<TabId>(fromHash);
-  const { data: season } = useData<SeasonData>("season.json");
   useEffect(() => {
     const on = () => setTab(fromHash());
     window.addEventListener("hashchange", on);
@@ -57,7 +53,6 @@ export function App() {
         {tab === "teams" && <Teams />}
         {tab === "method" && <Method />}
       </main>
-      <Ticker season={season} />
     </div>
   );
 }

@@ -121,7 +121,7 @@ export function Players() {
             <Lines
               series={[
                 { name: String(who.player_name), color: SERIES[0], points: weekly.me },
-                { name: "League", color: "#5f7687", points: weekly.league, dashed: true },
+                { name: "League", color: "#8c95a3", points: weekly.league, dashed: true },
               ]}
               xLabel="week"
               xDomain={[1, 18]}

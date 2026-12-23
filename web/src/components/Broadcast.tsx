@@ -53,14 +53,14 @@ function Sparkline({ cp, upto }: { cp: (number | null)[]; upto: number }) {
     <svg className="spark" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Completion probability through the flight">
       {[0, 0.5, 1].map((v) => (
         <g key={v}>
-          <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#1f3444" />
+          <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#e2e6ec" />
           <text x={pad.l - 5} y={y(v) + 3.5} textAnchor="end">{v * 100}%</text>
         </g>
       ))}
       <text x={pad.l} y={H - 3}>throw</text>
       <text x={W - pad.r} y={H - 3} textAnchor="end">arrival</text>
-      <path d={path} fill="none" stroke="#00a888" strokeWidth={2} />
-      {lastPt && <circle cx={x(lastPt[0])} cy={y(lastPt[1])} r={4} fill="#00a888" stroke="#0e1a22" strokeWidth={2} />}
+      <path d={path} fill="none" stroke="#c8352e" strokeWidth={2} />
+      {lastPt && <circle cx={x(lastPt[0])} cy={y(lastPt[1])} r={4} fill="#c8352e" stroke="#ffffff" strokeWidth={2} />}
     </svg>
   );
 }
@@ -111,10 +111,10 @@ export function LivePanel({ row, play, frame, holding }: { row?: FeedRow; play?:
           sub={thrown ? (nearNow ? `nearest now: ${nearNow.player.name}` : "no defender tracked nearby") : open?.player.name ?? ""}
         />
         <Stat
-          k="Completion probability"
+          k="Catch chance"
           v={thrown ? pct(cpNow) : ""}
           pending={thrown ? undefined : "after the throw"}
-          sub={thrown ? `live model, ${pct(play.live.cp[0])} at the throw` : ""}
+          sub={thrown ? `from ${pct(play.live.cp[0])} at the throw` : ""}
         />
         <Stat k="Air yards" v={thrown ? num(s.air_yards, 0) : ""} pending={thrown ? undefined : "after the throw"} sub={thrown ? routeName(s.route) : ""} />
         <Stat
@@ -176,11 +176,11 @@ export function WinProb({ game, index }: { game: Game; index: number }) {
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Win probability, ${lead}`}>
           {qStarts.map((i, k) => (
             <g key={i}>
-              <line x1={x(i)} x2={x(i)} y1={pad.t} y2={H - pad.b} stroke="#1f3444" />
+              <line x1={x(i)} x2={x(i)} y1={pad.t} y2={H - pad.b} stroke="#e2e6ec" />
               <text x={x(i) + 4} y={H - 4}>Q{k + 2}</text>
             </g>
           ))}
-          <line x1={pad.l} x2={W - pad.r} y1={y(0.5)} y2={y(0.5)} stroke="#2c4557" strokeDasharray="3 3" />
+          <line x1={pad.l} x2={W - pad.r} y1={y(0.5)} y2={y(0.5)} stroke="#c9d1dd" strokeDasharray="3 3" />
           <text x={pad.l - 6} y={y(0.92)} textAnchor="end" fill={HOME}>{game.meta.home}</text>
           <text x={pad.l - 6} y={y(0.08) + 4} textAnchor="end">{game.meta.away}</text>
           <defs>
@@ -191,7 +191,7 @@ export function WinProb({ game, index }: { game: Game; index: number }) {
           <path d={below} fill={AWAY} opacity={0.16} />
           <path d={ln} fill="none" stroke={HOME} strokeWidth={2} clipPath="url(#wp-above)" />
           <path d={ln} fill="none" stroke={AWAY} strokeWidth={2} clipPath="url(#wp-below)" />
-          {now && <circle cx={x(now[0])} cy={y(now[1])} r={4} fill="#eaf0f4" stroke="#0e1a22" strokeWidth={2} />}
+          {now && <circle cx={x(now[0])} cy={y(now[1])} r={4} fill="#1a2130" stroke="#ffffff" strokeWidth={2} />}
         </svg>
       </div>
     </section>

@@ -18,17 +18,17 @@ interface Props {
 
 const HASH = [23.58, 29.72];
 const C = {
-  turf: "#10241b",
-  turf2: "#13291f",
-  endzone: "#0c1d15",
-  line: "rgba(214, 230, 220, 0.22)",
-  lineStrong: "rgba(214, 230, 220, 0.38)",
-  numbers: "rgba(214, 230, 220, 0.32)",
-  los: "#338ced",
-  first: "#d28e05",
-  ink: "#eaf0f4",
-  chip: "rgba(11, 21, 28, 0.9)",
-  ball: "#9a6532",
+  turf: "#6f85aa",
+  turf2: "#7489ad",
+  endzone: "#63799f",
+  line: "rgba(255, 255, 255, 0.32)",
+  lineStrong: "rgba(255, 255, 255, 0.62)",
+  numbers: "rgba(255, 255, 255, 0.5)",
+  los: "#ffffff",
+  first: "#f2b33d",
+  ink: "#ffffff",
+  chip: "rgba(26, 33, 48, 0.88)",
+  ball: "#8a5a2b",
 };
 
 interface Projector {
@@ -126,14 +126,14 @@ function drawField(ctx: CanvasRenderingContext2D, P: Projector, endzones: [strin
     for (const y of [9, FIELD_WIDTH - 9]) {
       const p = P(x, y);
       ctx.fillStyle = C.numbers;
-      ctx.font = `600 ${Math.max(8, Math.min(30, p.k * 1.7))}px "Barlow Condensed", sans-serif`;
+      ctx.font = `500 ${Math.max(8, Math.min(30, p.k * 1.7))}px "Inter Variable", "Inter", sans-serif`;
       ctx.fillText(label, p.sx, p.sy);
     }
   }
   endzones.forEach((name, i) => {
     const p = P(i === 0 ? 5 : 115, FIELD_WIDTH / 2);
-    ctx.fillStyle = "rgba(214, 230, 220, 0.16)";
-    ctx.font = `700 ${Math.max(10, p.k * 4.2)}px "Barlow Condensed", sans-serif`;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.24)";
+    ctx.font = `600 ${Math.max(10, p.k * 4.2)}px "Inter Variable", "Inter", sans-serif`;
     ctx.save();
     ctx.translate(p.sx, p.sy);
     ctx.rotate(i === 0 ? -Math.PI / 2 : Math.PI / 2);
@@ -143,7 +143,7 @@ function drawField(ctx: CanvasRenderingContext2D, P: Projector, endzones: [strin
 }
 
 function chip(ctx: CanvasRenderingContext2D, text: string, sx: number, sy: number, accent?: string) {
-  ctx.font = `600 12px "Barlow Condensed", sans-serif`;
+  ctx.font = `500 12px "Inter Variable", "Inter", sans-serif`;
   const w = ctx.measureText(text).width + 12;
   ctx.fillStyle = C.chip;
   ctx.fillRect(sx - w / 2, sy - 9, w, 18);
@@ -198,6 +198,9 @@ export function Field({ play, getFrame, card, offColor, defColor, endzones, mode
       const ctx = el.getContext("2d")!;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
+      // beyond the sidelines in the broadcast view: the same muted blue, a shade darker, so the card has no pale band
+      ctx.fillStyle = C.endzone;
+      ctx.fillRect(0, 0, W, H);
 
       const f = play ? Math.max(1, Math.min(play.n_frames, getFrame())) : 1;
       const key = play ? `${play.game_id}-${play.play_id}` : `card-${card?.los}`;
@@ -231,7 +234,7 @@ export function Field({ play, getFrame, card, offColor, defColor, endzones, mode
       // landing spot, once the ball is out
       if (thrown) {
         const L = P(play.land[0], play.land[1]);
-        ctx.strokeStyle = "rgba(234, 240, 244, 0.75)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.ellipse(L.sx, L.sy, 1.1 * L.k, 1.1 * L.k * (mode === "top" ? 1 : 0.42), 0, 0, Math.PI * 2);
@@ -241,7 +244,7 @@ export function Field({ play, getFrame, card, offColor, defColor, endzones, mode
       // trail of the targeted receiver and the nearest defender, after the throw
       const near = thrown && tgt ? nearestDefender(play, tgt, Math.floor(f)) : null;
       if (thrown && tgt) {
-        for (const [who, color] of [[tgt, "rgba(234,240,244,0.45)"], [near?.player, defColor]] as const) {
+        for (const [who, color] of [[tgt, "rgba(255,255,255,0.7)"], [near?.player, defColor]] as const) {
           if (!who) continue;
           ctx.strokeStyle = color;
           ctx.globalAlpha = 0.55;
@@ -281,7 +284,7 @@ export function Field({ play, getFrame, card, offColor, defColor, endzones, mode
         const r = Math.max(4, 0.8 * g.k);
         const color = p.side === "off" ? offColor : defColor;
         if (mode === "broadcast") {
-          ctx.fillStyle = "rgba(0,0,0,0.35)";
+          ctx.fillStyle = "rgba(20, 30, 50, 0.22)";
           ctx.beginPath();
           ctx.ellipse(g.sx, g.sy, r, r * 0.4, 0, 0, Math.PI * 2);
           ctx.fill();
@@ -289,8 +292,8 @@ export function Field({ play, getFrame, card, offColor, defColor, endzones, mode
         const c = mode === "broadcast" ? P(s.x, s.y, 0.9) : g;
         // tracked now: solid; holding its spot at the throw (not tracked in the air): hollow ring
         ctx.globalAlpha = 1;
-        ctx.fillStyle = s.live ? color : "rgba(11, 21, 28, 0.55)";
-        ctx.strokeStyle = !s.live ? color : thrown && p === tgt ? C.ink : "#0b151c";
+        ctx.fillStyle = s.live ? color : "rgba(255, 255, 255, 0.35)";
+        ctx.strokeStyle = !s.live ? color : thrown && p === tgt ? "#f2b33d" : "#ffffff";
         ctx.lineWidth = !s.live ? 2 : thrown && p === tgt ? 2.5 : 1.5;
         ctx.beginPath();
         if (p.role === "Passer") {
@@ -313,7 +316,7 @@ export function Field({ play, getFrame, card, offColor, defColor, endzones, mode
           const rel = qb ? position(qb, play.n_pre) : null;
           if (rel) {
             ctx.setLineDash([2, 5]);
-            ctx.strokeStyle = "rgba(234, 240, 244, 0.45)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.6)";
             ctx.lineWidth = 1.5;
             line(ctx, P, rel.x, rel.y, play.land[0], play.land[1]);
             ctx.setLineDash([]);
@@ -324,7 +327,7 @@ export function Field({ play, getFrame, card, offColor, defColor, endzones, mode
         const sh = P(b.x, b.y);
         const bp = P(b.x, b.y, mode === "top" ? b.height * 3 : z);
         if (thrown) {
-          ctx.fillStyle = "rgba(0,0,0,0.45)";
+          ctx.fillStyle = "rgba(20, 30, 50, 0.3)";
           ctx.beginPath();
           ctx.ellipse(sh.sx, sh.sy, Math.max(3, 0.35 * sh.k), Math.max(1.5, 0.14 * sh.k), 0, 0, Math.PI * 2);
           ctx.fill();

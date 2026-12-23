@@ -5,10 +5,10 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 /* Charts follow docs/DESIGN.md: one axis, sample size in every tooltip, intervals where they exist,
    series in fixed palette order, text in text colors. */
 
-export const SERIES = ["#338ced", "#e76624", "#00a888", "#d28e05"];
-const GRID = "#1f3444";
-const MUTED = "#5f7687";
-const RED = "#eb6263";
+export const SERIES = ["#24427a", "#c8352e", "#2f8f6f", "#d99a1e"];
+const GRID = "#e2e6ec";
+const MUTED = "#8c95a3";
+const RED = "#c8352e";
 
 type Tip = { x: number; y: number; body: ReactNode } | null;
 
@@ -76,7 +76,7 @@ export function DotInterval(props: {
         ))}
         {reference && (
           <g>
-            <line x1={x(reference.v)} x2={x(reference.v)} y1={pad.t - 10} y2={H - pad.b} stroke="#93a8b8" strokeDasharray="3 3" />
+            <line x1={x(reference.v)} x2={x(reference.v)} y1={pad.t - 10} y2={H - pad.b} stroke="#8c95a3" strokeDasharray="3 3" />
             <text x={x(reference.v)} y={pad.t - 12} textAnchor="middle">{reference.label}</text>
           </g>
         )}
@@ -99,7 +99,7 @@ export function DotInterval(props: {
               <rect x={0} y={cy - row / 2} width={W} height={row} fill="transparent" />
               <text x={pad.l - 10} y={cy + 4} textAnchor="end" className="label">{r.label}</text>
               {r.lo != null && r.hi != null && <line x1={x(r.lo)} x2={x(r.hi)} y1={cy} y2={cy} stroke={MUTED} strokeWidth={2} />}
-              <circle cx={x(r.v)} cy={cy} r={5} fill={color} stroke="#0e1a22" strokeWidth={2} />
+              <circle cx={x(r.v)} cy={cy} r={5} fill={color} stroke="#ffffff" strokeWidth={2} />
             </g>
           );
         })}
@@ -170,7 +170,7 @@ export function Lines(props: {
                   cy={y(p.y as number)}
                   r={4.5}
                   fill={s.color}
-                  stroke="#0e1a22"
+                  stroke="#ffffff"
                   strokeWidth={2}
                   onMouseMove={(e) =>
                     tip.show(e, <><b>{s.name}</b><br />{xLabel} {xFmt(p.x)}: {yFmt(p.y as number)}{p.n != null && <><br />n = {p.n.toLocaleString()}</>}</>)
@@ -202,7 +202,7 @@ export function Bars(props: { rows: { label: string; v: number; n: number; color
           return (
             <g key={r.label} onMouseMove={(e) => tip.show(e, <><b>{r.label}</b><br />{fmt(r.v)}<br />n = {r.n.toLocaleString()} {nLabel}</>)} onMouseLeave={tip.hide}>
               <text x={pad.l - 8} y={yy + row / 2 + 4} textAnchor="end" className="label">{r.label}</text>
-              <rect x={pad.l} y={yy + 2} width={Math.max(1, x(r.v) - pad.l)} height={row - 4} rx={3} fill={r.color ?? "#2c4557"} />
+              <rect x={pad.l} y={yy + 2} width={Math.max(1, x(r.v) - pad.l)} height={row - 4} rx={3} fill={r.color ?? "#c9d1dd"} />
               <text x={x(r.v) + 6} y={yy + row / 2 + 4}>{fmt(r.v)}</text>
             </g>
           );
