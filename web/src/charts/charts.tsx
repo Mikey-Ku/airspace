@@ -68,7 +68,7 @@ export function DotInterval(props: {
   return (
     <div className="chart" ref={ref}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Ranked chart with 95% intervals">
-        {x.ticks(6).map((t) => (
+        {x.ticks(W < 560 ? 4 : 6).map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={pad.t - 6} y2={H - pad.b} stroke={GRID} />
             <text x={x(t)} y={H - 8} textAnchor="middle">{fmt(t)}</text>

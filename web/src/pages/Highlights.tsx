@@ -17,49 +17,57 @@ export function Highlights() {
   const { data, error } = useData<(Play & { why: string })[]>("highlights.json");
   const [sel, setSel] = useState(0);
   const [mode, setMode] = useState<ViewMode>("broadcast");
+  const [group, setGroup] = useState("tightest completion");
   if (error) return <div className="empty">{error}</div>;
   if (!data) return null;
   const play = data[sel];
   const groups = [...new Set(data.map((d) => d.why))];
+  const list = data.map((d, i) => ({ d, i })).filter(({ d }) => d.why === group);
   return (
     <>
       <div className="page-head">
         <div>
           <h1>Highlights</h1>
           <p>
-            {data.length} plays picked by rule, not by hand (scripts/export_plays.py): the extremes of the season on
-            separation, closing speed and completion probability. The list gives the at-the-throw model; the panel's live
-            model also knows where the ball lands, so its first number differs.
+            {data.length} plays picked by rule (scripts/export_plays.py): the season's extremes on separation, closing speed
+            and completion probability.
           </p>
         </div>
       </div>
       <Stage key={`${play.game_id}-${play.play_id}`} play={play} mode={mode} setMode={setMode}>
-        <div className="grid2">
-          {groups.map((g) => (
-            <section className="panel" key={g}>
-              <h3>{g.replace(/^\w/, (c) => c.toUpperCase())} <small>{GROUPS[g]}</small></h3>
-              <ul className="list" style={{ maxHeight: 260 }}>
-                {data.map((d, i) => d.why === g && (
-                  <li key={i}>
-                    <button aria-current={i === sel} onClick={() => setSel(i)}>
-                      <span className="t">{d.summary.passer_name} to {d.summary.target_name}</span>
-                      <span className="s">
-                        Week {d.week}, {d.offense} vs {d.defense}:{" "}
-                        {g === "fastest close" && d.summary.closing_speed != null
-                          ? `defender closed ${d.summary.closing_speed.toFixed(1)} yd/s, `
-                          : ""}
-                        {d.summary.separation_at_arrival == null
-                          ? "no defender tracked at arrival"
-                          : `separation ${d.summary.separation_at_arrival.toFixed(1)} yd at arrival`}
-                        , completion probability {(d.summary.cp_at_throw * 100).toFixed(0)}% at the throw
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <section className="panel plays">
+          <div className="plays-head">
+            <h3>
+              Plays <small>{GROUPS[group]}</small>
+            </h3>
+            <div className="seg" role="tablist" aria-label="Group">
+              {groups.map((g) => (
+                <button key={g} className="btn" role="tab" aria-pressed={g === group} aria-selected={g === group} onClick={() => setGroup(g)}>
+                  {g.replace(/^\w/, (c) => c.toUpperCase())}
+                </button>
+              ))}
+            </div>
+          </div>
+          <ul className="list cols">
+            {list.map(({ d, i }) => (
+              <li key={i}>
+                <button aria-current={i === sel} onClick={() => setSel(i)}>
+                  <span className="t">{d.summary.passer_name} to {d.summary.target_name}</span>
+                  <span className="s">
+                    Week {d.week}, {d.offense} vs {d.defense}:{" "}
+                    {group === "fastest close" && d.summary.closing_speed != null
+                      ? `defender closed ${d.summary.closing_speed.toFixed(1)} yd/s, `
+                      : ""}
+                    {d.summary.separation_at_arrival == null
+                      ? "no defender tracked at arrival"
+                      : `separation ${d.summary.separation_at_arrival.toFixed(1)} yd at arrival`}
+                    , {(d.summary.cp_at_throw * 100).toFixed(0)}% at the throw
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
       </Stage>
     </>
   );

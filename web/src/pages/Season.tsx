@@ -46,33 +46,7 @@ export function Season() {
         <Tile k="Completion model AUC" v={num(n(thr, "auc"), 3)} sub={`vs ${num(n(nfl, "auc"), 3)} from play-by-play alone`} />
         <Tile k="Live model AUC near the catch" v={num(n(liveEnd, "auc"), 3)} sub="last quarter of the flight" />
       </div>
-      <section className="panel" style={{ marginBottom: 10 }}>
-        <h3>What the tracking says <small>computed from the tables below, with sample sizes</small></h3>
-        <div className="story">
-          <b>Man coverage takes away room before the ball is thrown</b>
-          <p>
-            Receivers had {num(sepMan, 2)} yards of separation at the throw against man coverage ({nMan.toLocaleString()} plays) and{" "}
-            {num(sepZone, 2)} against zone ({nZone.toLocaleString()} plays). In the chart, every man coverage's 95% interval sits below every zone coverage's.
-          </p>
-        </div>
-        <div className="story">
-          <b>Under a yard of room, most passes fall incomplete</b>
-          <p>
-            With the nearest defender within a yard when the ball arrived, {pct(tightRate)} of passes were caught
-            ({tightN.toLocaleString()} plays). With four yards or more it was {pct(roomy("man"))} against man and{" "}
-            {pct(roomy("zone"))} against zone ({roomyN.toLocaleString()} plays).
-          </p>
-        </div>
-        <div className="story">
-          <b>Tracking predicts completions better than the situation does</b>
-          <p>
-            Scored on weeks it never trained on, the at-the-throw model reaches AUC {num(n(thr, "auc"), 3)}, against{" "}
-            {num(n(nfl, "auc"), 3)} for nflverse's play-by-play model on the same {Number(thr.plays).toLocaleString()} plays. The live model
-            sharpens to {num(n(liveEnd, "auc"), 3)} as the ball comes down.
-          </p>
-        </div>
-      </section>
-      <div className="grid2">
+      <div className="season">
         <section className="panel">
           <h3>Completion rate by separation when the ball arrives <small>hover a point for its number of plays</small></h3>
           <Lines series={curve} xLabel="yards of separation at arrival, rounded down (0 is under a yard, 8 is 8 or more)" yFmt={(v) => pct(v)} yDomain={[0, 1]} />
@@ -91,6 +65,32 @@ export function Season() {
             nLabel="plays"
             reference={{ v: weighted(s.coverage_splits, "separation_at_throw", "plays") ?? 0, label: "league" }}
           />
+        </section>
+        <section className="panel stories">
+          <h3>What the tracking says <small>computed from the charts, with sample sizes</small></h3>
+          <div className="story">
+            <b>Man coverage takes away room before the ball is thrown</b>
+            <p>
+              Receivers had {num(sepMan, 2)} yards of separation at the throw against man coverage ({nMan.toLocaleString()} plays) and{" "}
+              {num(sepZone, 2)} against zone ({nZone.toLocaleString()} plays). In the chart, every man coverage's 95% interval sits below every zone coverage's.
+            </p>
+          </div>
+          <div className="story">
+            <b>Under a yard of room, most passes fall incomplete</b>
+            <p>
+              With the nearest defender within a yard when the ball arrived, {pct(tightRate)} of passes were caught
+              ({tightN.toLocaleString()} plays). With four yards or more it was {pct(roomy("man"))} against man and{" "}
+              {pct(roomy("zone"))} against zone ({roomyN.toLocaleString()} plays).
+            </p>
+          </div>
+          <div className="story">
+            <b>Tracking predicts completions better than the situation does</b>
+            <p>
+              Scored on weeks it never trained on, the at-the-throw model reaches AUC {num(n(thr, "auc"), 3)}, against{" "}
+              {num(n(nfl, "auc"), 3)} for nflverse's play-by-play model on the same {Number(thr.plays).toLocaleString()} plays. The live model
+              sharpens to {num(n(liveEnd, "auc"), 3)} as the ball comes down.
+            </p>
+          </div>
         </section>
       </div>
     </>

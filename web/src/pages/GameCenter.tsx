@@ -121,6 +121,7 @@ function Replay({ game }: { game: Game }) {
   const defColor = offIsHome ? AWAY : HOME;
   const los = play ? play.los : losFromYardLine(row.yrdln, row.posteam);
   const getFrame = useCallback(() => clock.current.t / FRAME_MS + 1, []);
+  const hasTracked = Object.keys(game.plays).length > 0;
 
   return (
     <div className={playing ? "playing" : ""}>
@@ -132,8 +133,11 @@ function Replay({ game }: { game: Game }) {
         playing={playing}
         finished={finished}
       />
-      <div className="gc">
-        <div style={{ minWidth: 0 }}>
+      <div className="gc game">
+        <div className="game-feed">
+          <Feed game={game} index={s.index} onJump={jump} />
+        </div>
+        <div className="game-main">
           <div className="stage">
             <Field
               play={play}
@@ -166,7 +170,9 @@ function Replay({ game }: { game: Game }) {
                 <button key={v} className="btn" aria-pressed={speed === v} onClick={() => setSpeed(v)}>{v}x</button>
               ))}
             </div>
-            <button className="btn" onClick={() => jump(nextTracked(game, s.index))} title="Shortcut: N">Next tracked play</button>
+            {hasTracked && (
+              <button className="btn" onClick={() => jump(nextTracked(game, s.index))} title="Shortcut: N">Next tracked play</button>
+            )}
             <div className="seg" role="group" aria-label="Jump to quarter">
               {[1, 2, 3, 4].map((q) => (
                 <button key={q} className="btn" onClick={() => jump(firstOfQuarter(game, q))}>Q{q}</button>
@@ -189,10 +195,7 @@ function Replay({ game }: { game: Game }) {
               {play ? `${((s.t / dur) * 100).toFixed(0)}% of play` : "play-by-play only"}, link
             </a>
           </div>
-          <div className="below">
-            <Feed game={game} index={s.index} onJump={jump} />
-            <WinProb game={game} index={s.index} />
-          </div>
+          <WinProb game={game} index={s.index} />
         </div>
         <div className="rail">
           <LivePanel row={row} play={play} frame={frame} holding={holding} />
