@@ -1,0 +1,5 @@
+model,plays,auc,brier,log_loss
+constant (league completion rate),14105,NaN,0.2138,0.6188
+"nflverse cp (play-by-play model, no tracking)",14105,0.7041,0.1898,0.5634
+"tracking, at the throw",14105,0.7594,0.1711,0.5178
+"tracking, at arrival",14105,0.7969,0.1583,0.4862
